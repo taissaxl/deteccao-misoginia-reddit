@@ -1,0 +1,6 @@
+Modelo solicitado: gemini-3.5-flash-lite | versão informada pela API: gemini-3.5-flash-lite
+Postagens: 2547 | reaproveitadas da amostra (08): 300 | enviadas nesta etapa: 2247
+Execução desta etapa: 2026-11-10T11:49:51 a 2026-11-17T14:38:40
+Chamadas desta etapa: 2256 | bloqueios na 1ª tentativa: 9 | fora do formato na 1ª: 0
+Resultado final: {'ok': 2536, 'bloqueio': 11}
+Rótulos: {'neutro': 2269, 'pular': 136, 'misoginia': 102, 'odio_geral': 29, nan: 11}

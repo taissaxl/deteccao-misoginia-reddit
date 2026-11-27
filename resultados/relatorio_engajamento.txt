@@ -1,0 +1,48 @@
+Postagens: 2547 | com métricas de engajamento: 1947 (76%)
+Idade na coleta (dias), postagens com métricas: mediana 1.4 | quartis 0.3 a 6.3 | menos de 1 dia: 42%
+
+=== Fonte: humano ===
+  misoginia: 13 postagens, 5 com métricas
+  não misoginia: 265 postagens, 158 com métricas
+  Medianas:
+grupo             misoginia  não misoginia
+metrica                                   
+upVotes                 1.0          6.500
+upVoteRatio             0.6          0.941
+prop_negativos          0.4          0.059
+numberOfComments       17.0         11.500
+  Apenas 5 postagens misóginas com métricas (mínimo 10): sem testes para esta fonte.
+
+=== Fonte: llm ===
+  misoginia: 102 postagens, 70 com métricas
+  não misoginia: 2298 postagens, 1747 com métricas
+  Medianas:
+grupo             misoginia  não misoginia
+metrica                                   
+upVotes                6.00          5.000
+upVoteRatio            0.72          0.966
+prop_negativos         0.28          0.034
+numberOfComments      21.50          8.000
+  Mann-Whitney upVotes: p = 0.5855 | delta de Cliff = -0.038
+  Mann-Whitney upVoteRatio: p = 0.0000 | delta de Cliff = -0.420
+  Mann-Whitney numberOfComments: p = 0.0000 | delta de Cliff = +0.348
+  Regressão upVotes (controle: idade e coleta): efeito da misoginia -27% [-54%; +16%], p = 0.1784
+  Regressão numberOfComments (controle: idade e coleta): efeito da misoginia +67% [+16%; +139%], p = 0.0056
+  Regressão upVoteRatio (controle: idade e coleta): efeito da misoginia -0.184 [-0.251; -0.118], p = 0.0000
+
+=== Fonte: bertimbau ===
+  misoginia: 37 postagens, 18 com métricas
+  não misoginia: 2510 postagens, 1929 com métricas
+  Medianas:
+grupo             misoginia  não misoginia
+metrica                                   
+upVotes               7.500          5.000
+upVoteRatio           0.757          0.964
+prop_negativos        0.243          0.036
+numberOfComments     25.500          9.000
+  Mann-Whitney upVotes: p = 0.4056 | delta de Cliff = +0.113
+  Mann-Whitney upVoteRatio: p = 0.0010 | delta de Cliff = -0.432
+  Mann-Whitney numberOfComments: p = 0.0035 | delta de Cliff = +0.399
+  Regressão upVotes (controle: idade e coleta): efeito da misoginia +41% [-41%; +237%], p = 0.4441
+  Regressão numberOfComments (controle: idade e coleta): efeito da misoginia +177% [+37%; +464%], p = 0.0048
+  Regressão upVoteRatio (controle: idade e coleta): efeito da misoginia -0.109 [-0.190; -0.027], p = 0.0089
