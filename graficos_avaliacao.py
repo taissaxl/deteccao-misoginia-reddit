@@ -90,3 +90,44 @@ for lado in ax.spines.values():
 fig.tight_layout()
 fig.savefig("figuras/matriz_llm.pdf", bbox_inches="tight")
 print(f"Figuras salvas em figuras/ (matriz com {M.sum()} postagens)")
+
+
+# --- figura 3: o que cada método encontrou (versão simples da figura 1) -------
+# Cada quadrado é uma postagem. À esquerda, as postagens misóginas da avaliação:
+# preenchido = o método encontrou; vazio = deixou passar. À direita, as postagens
+# não misóginas que o método classificou como misóginas (alarmes falsos).
+tab = pd.read_csv("resultados/avaliacao_metricas.csv").set_index("metodo").loc[list(METODOS)]
+n_mis = int(tab["vp"].iloc[0] + tab["fn"].iloc[0])
+max_fp = int(tab["fp"].max())
+CINZA = "#9a9994"
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.4, 2.2),
+                               gridspec_kw={"width_ratios": [n_mis + 1.5, max_fp + 1.5]})
+y = np.arange(len(METODOS))[::-1]
+for yi, (_, linha) in zip(y, tab.iterrows()):
+    vp, fp = int(linha["vp"]), int(linha["fp"])
+    for i in range(n_mis):
+        achou = i < vp
+        ax1.add_patch(plt.Rectangle((i + 0.1, yi - 0.35), 0.8, 0.7, facecolor=AZUL if achou else "white",
+                                    edgecolor=AZUL if achou else CINZA, lw=1.2))
+    ax1.text(n_mis + 0.3, yi, f"{vp} de {n_mis}", va="center", fontsize=8.5)
+    for i in range(fp):
+        ax2.add_patch(plt.Rectangle((i + 0.1, yi - 0.35), 0.8, 0.7, facecolor=LARANJA, edgecolor=LARANJA, lw=1.2))
+    ax2.text(fp + 0.3, yi, str(fp), va="center", fontsize=8.5)
+
+for ax, titulo, largura in [(ax1, f"Postagens misóginas encontradas\n(de {n_mis})", n_mis + 1.5),
+                            (ax2, "Alarmes falsos\n(não misóginas classificadas como misóginas)", max_fp + 1.5)]:
+    ax.set_xlim(0, largura)
+    ax.set_ylim(-0.6, len(METODOS) - 0.4)
+    ax.set_title(titulo, fontsize=9, pad=6)
+    ax.set_xticks([])
+    for lado in ax.spines.values():
+        lado.set_visible(False)
+    ax.tick_params(axis="y", length=0)
+ax1.set_yticks(y)
+ax1.set_yticklabels(METODOS.values())
+ax2.set_yticks([])
+fig.tight_layout()
+fig.savefig("figuras/acertos_erros.pdf", bbox_inches="tight")
+fig.savefig("figuras/acertos_erros.png", dpi=200, bbox_inches="tight")
+print("Figura acertos_erros salva em figuras/")
